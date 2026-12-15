@@ -40,7 +40,7 @@ jobs:
             -e 's/^DNS = .*/DNS = 1.1.1.1, 8.8.8.8/' \
             -e 's/^Address = .*/Address = 172.16.0.2\/32/' \
             -e 's/^Endpoint = \([^:]*\):[0-9]*/Endpoint = \1:4500/' \
-            -e '/^\[Interface\]$/a MTU = 1420\nJc = 4\nJmin = 50\nJmax = 1000\nS1 = 0\nS2 = 0' \
+            -e '/^\[Interface\]$/a MTU = 1280\nJc = 4\nJmin = 50\nJmax = 1000\nS1 = 0\nS2 = 0' \
             warp.conf
 
           cp -f warp.conf ../awg-primary.conf
