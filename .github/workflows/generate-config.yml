@@ -2,7 +2,7 @@ name: Generate AWG Config
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 2 */3 * *'  # Каждые 3 дня в 02:00 MSK
+    - cron: '0 2 */14 * *'  # Каждые 14 дней в 02:00 MSK
 
 jobs:
   cleanup:
@@ -37,7 +37,7 @@ jobs:
           bash warp_generator.sh
 
           sed -i \
-            -e 's/^DNS = .*/DNS = 1.1.1.1, 77.88.8.8, 8.8.8.8/' \
+            -e 's/^DNS = .*/DNS = 1.1.1.1, 8.8.8.8/' \
             -e 's/^Address = .*/Address = 172.16.0.2\/32/' \
             -e 's/^Endpoint = \([^:]*\):[0-9]*/Endpoint = \1:4500/' \
             -e '/^\[Interface\]$/a MTU = 1420\nJc = 4\nJmin = 50\nJmax = 1000\nS1 = 0\nS2 = 0' \
